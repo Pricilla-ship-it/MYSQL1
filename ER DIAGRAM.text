@@ -1,0 +1,19 @@
+create database join1;
+use join1;
+
+create table customer12(customer_id int,name varchar(50));
+
+create table order1(order_id int,customer_id int,product varchar(25));
+
+insert into customer12 values (1,'alica'),(2,'bob'),(3,'charile');
+
+insert into order1 values (101,1,'laptop'),(102,1,'mouse'),(103,1,'keyboard'),(104,4,'monitor');
+
+select customer12.name,order1.product from customer12 inner join order1 on customer12.customer_id=order1.customer_id;
+
+select customer12.name,order1.product from customer12 left join order1 on customer12.customer_id=order1.customer_id;
+
+select customer12.name,order1.product from customer12 right join order1 on customer12.customer_id=order1.customer_id;
+
+select customer12.name,order1.product from customer12 left join order1 on customer12.customer_id=order1.customer_id union
+select customer12.name,order1.product from customer12 right join order1 on customer12.customer_id=order1.customer_id;

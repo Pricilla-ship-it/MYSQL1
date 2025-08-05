@@ -1,0 +1,36 @@
+use holy_college;
+
+show databases;
+
+create table student4(roll_no char(02)primary key,name_of_student varchar(20),department_code varchar(25),DOB date,email varchar(25),address text);
+insert into student4 values('01','ANNE','U24AM001','2006-12-17','anne17@gmail.com','15/7 alanganallur,madurai-652201');
+select*from student4;
+desc student4;
+
+create table course4(ccode varchar(25)primary key,cname varchar(20),deparment_code varchar(25));
+insert into course4 values('U24AM001','B.SC AI & ML','09876');
+select*from course4;
+desc course4;
+
+create table enroll4(roll_no char(02),coursecode varchar(20),semester varchar(20),grade varchar(10));
+alter table enroll4 add constraint primary key(roll_no,coursecode);
+insert into enroll4 values('01','12345','sem-3','O');
+select*from enroll4;
+desc enroll4;
+
+create table textbook4(coursecode varchar(20),semester varchar(10),book_isbn varchar(24));
+alter table textbook4 add constraint primary key(coursecode,semester);
+insert into textbook4 values('09876','sem-3','book-3017');
+select*from textbook4;
+desc textbook4;
+
+create table bookdetailes4(book_isbn varchar(25)primary key,title varchar(30),publisher varchar(20),aurthor varchar(20));
+insert into bookdetailes4 values('book-3017','data management system','manogaran','mogana');
+select*from bookdetailes4;
+desc bookdetaileses4;
+
+alter table enroll4 add column price1 varchar(20);
+
+alter table enroll4 add constraint check_grade check(grade in('o','a+','a','b','b+'));
+
+alter table student dropcolumn address;

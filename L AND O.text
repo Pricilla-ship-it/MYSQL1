@@ -1,0 +1,27 @@
+create database school;
+use school;
+show databases;
+
+create table student24(rollno int primary key,name varchar(60),dept varchar(50));
+
+create table student25(rollno int primary key,name varchar(60),dept varchar(50));
+
+insert into student24 values (101,'preetha','AI'),(102,'kavi','CS'),(103,'reena','BBA');
+
+insert into student25 values (102,'priya','AI'),(104,'keerthi','IT'),(105,'teena','CS');
+
+select rollno,name from student24 union select rollno,name from student25;
+
+select name from student24 union all select name from student25;
+
+select rollno,dept from student24 intersect select rollno,dept from student25;
+
+select rollno,name from student24 except select rollno,name from student25;
+
+select*from student24 where dept='AI' and rollno<103;
+
+select*from student25 where dept='CS' or rollno=101;
+
+select*from student25 where(dept='AI' or rollno=101)and not name ='keerthi';
+
+

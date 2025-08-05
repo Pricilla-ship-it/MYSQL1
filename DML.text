@@ -1,0 +1,48 @@
+use ai_user1_db;
+create table students(students_id char(8),name_of_students varchar(20),age bigint,department varchar(25)); 
+insert into students values('01','kavya',20,'CS');
+insert into students values('02','arjun',21,'IT');
+insert into students values('03','priya',22,'AI');
+select*from students;
+desc students;
+
+create table courses(course_id char(8),course_name char(25),credits bigint); 
+insert into courses values('101','DBMS','4');
+insert into courses values('102','AI BASICS','3');
+insert into courses values('103','WEB DEV','3');
+insert into courses values('104','CLOUDE COMPUTING','3');
+select*from courses;
+desc courses;
+
+
+create table enrollment1(students_id varchar(15),course_id varchar(15),grade varchar(25));
+insert into enrollment1 values(01,101,'A');
+insert into enrollment1 values (02,102,'B');
+insert into enrollment1 values (03,103,'C');
+select*from  enrollment1;
+desc enrollment1;
+delete from enrollment1 where students_id='1';
+delete from enrollment1 where students_id='2';
+delete from enrollment1 where students_id='3';
+delete from enrollment1 where students_id='4';
+
+INSERT into students values(04,'anne',23,'AI');
+
+insert into courses values (104,'cloude computing',03);
+
+insert into enrollment1 values(04,105,'A');
+
+select*from students where department='AI';
+
+update students set department='CS' where name_of_students='arjun';
+
+update courses set credits=credits+1;
+
+delete from courses where course_name ='web dev';
+
+SELECT S.name_of_students,e.course_id FROM students S JOIN enrollment1 e ON S.students_id=e.students_id;
+
+delete from students where name_of_students='arjun';
+
+delete from courses
+where course_id=1;

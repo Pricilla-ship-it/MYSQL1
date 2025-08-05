@@ -1,0 +1,29 @@
+create database companys;
+use companys;
+
+create table employee(emp_id int,manager_id int,product varchar(50),salary bigint);
+
+insert into employee values(1,201,'ASHA',35000),(2,202,'ANNE',60000),(3,203,'ANSLIN',55000),(4,204,'AKSHAYA',38000);
+
+#COUNT(*)
+
+select COUNT(*) as total_emp from employee;
+
+#SUM()
+
+select SUM(SALARY) as total_salary from employee;
+
+#AVG()
+
+select AVG(SALARY) as average_salary from employee;
+
+#MAX()
+
+select MAX(SALARY) as MAXIMUM_emp from employee;
+
+#MIN()
+
+select MIN(SALARY) as MINIMUM_emp from employee;
+
+DROP TABLE EMPLOYEE;
+

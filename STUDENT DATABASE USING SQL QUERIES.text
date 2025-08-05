@@ -1,0 +1,51 @@
+create database HCC;
+use HCC;
+show databases;
+
+create table student(id int primary key,name varchar(20),age int,grade varchar(20));
+
+insert into student(id,name,age,grade)values(1,'john',20,'A');
+
+insert into student(id,name,age,grade)values(2,'preethi',18,'B'),(3,'amirtha',21,'A'),(4,'pradeepa',20,'C');
+
+select*from student;
+
+select name,grade from student;
+
+select*from student where age>20;
+
+select name from student where grade='A' and age <21;
+
+select*from student where grade<>'e';
+
+select*from student where age=19 or grade='E';
+
+create table student_24(id int primary key,name varchar(20),age int,grade varchar(20));
+
+insert into student_24(id,name,age,grade)values(1,'asha',18,'B');
+
+insert into student_24(id,name,age,grade)values(2,'yoga',20,'B'),(3,'amirtha',21,'A'),(4,'pradeepa',20,'C');
+
+select distinct name from student union select name from student_24;
+
+select name from student intersect select name from student_24;
+
+select name from student except select name from student_24;
+
+select*from student where name like 'J';
+
+select*from student where name like '%a';
+
+select*from student order by age;
+
+select*from student order by age desc;
+
+select name from student order by age asc limit 2;
+
+select count(*) as total_student from student;
+
+select max(age) as max_age from student;
+
+select*from student where age>18 and grade <> 'C';
+
+select name from student where grade ='A' or (age <20 and grade ='B');
